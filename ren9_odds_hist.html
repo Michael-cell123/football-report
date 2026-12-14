@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任九历史数据集与漂移分析</title>
+<style>
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;margin:0;background:#f5f6f8;color:#222;font-size:13px}
+.wrap{max-width:880px;margin:0 auto;padding:14px}
+h1{font-size:19px;margin:6px 0}h2{font-size:15px;margin:20px 0 8px}
+.card{background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+td,th{padding:6px 5px;border-bottom:1px solid #eee;text-align:center}
+.note{color:#666;font-size:12px;line-height:1.8}
+.kpi{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.kpi div{flex:1;min-width:90px;background:#f0f5ff;border-radius:8px;padding:9px;text-align:center}
+.kpi b{display:block;font-size:16px;color:#1a56db}
+</style></head><body><div class="wrap">
+<h1>任九历史数据集 · 赔率轨迹 + 结果 + 奖金</h1>
+<div class="card">生成 2026-12-14 14:23　数据源：500 单场欧赔/亚盘页（初盘+即时）+ 体彩官方开奖公告
+<div class="kpi"><div><b>44</b>期</div><div><b>616</b>场</div>
+<div><b>100%</b>欧赔覆盖</div><div><b>100%</b>亚盘覆盖</div>
+<div><b>2.9pp</b>即时均值vs官方pjgl均差</div></div>
+<div class="note">每场约 15 家欧赔公司的初盘/即时与 8 家亚盘初盘/即时；初盘时间戳可查开盘距离开赛的小时数。</div></div>
+<h2>① 主队概率漂移（终−初）与赛果</h2>
+<div class="card"><table><tr><th>赛果</th><th>场次</th><th>平均漂移(主队)</th></tr><tr><td>主胜</td><td>262</td><td>-0.61pp</td></tr><tr><td>平</td><td>126</td><td>-0.24pp</td></tr><tr><td>客胜</td><td>195</td><td>+0.96pp</td></tr></table>
+<div class="note">主队概率漂移 = 即时去水概率 − 初盘去水概率（%）。</div></div>
+<h2>② 按漂移分组的实际命中（n=583，z=-4.1）</h2>
+<div class="card"><table><tr><th>分组</th><th>场次</th><th>主胜率</th><th>95% CI</th><th>平</th><th>客胜</th></tr><tr><td>主队概率涨 ≥2pp</td><td>157</td><td>36.9%</td><td>30%~45%</td><td>19%</td><td>44%</td></tr><tr><td>基本不动（±2pp 内）</td><td>260</td><td>40.4%</td><td>35%~46%</td><td>24%</td><td>35%</td></tr><tr><td>主队概率跌 ≥2pp</td><td>166</td><td>59.6%</td><td>52%~67%</td><td>20%</td><td>20%</td></tr></table>
+<div class="note">两样本 z 检验（主胜场 vs 客胜场的漂移均值差）：z=-4.1，|z|&gt;1.96 视为显著。
+方向是<b>逆势</b>：临场被资金推向主队的场次，主胜率反而低。</div></div>
+<h2>③ 逆势修正对概率质量的影响（对数损失，越小越好）</h2>
+<div class="card"><table><tr><th>k（&gt;0 逆势）</th><th>log loss</th><th>相对基准</th></tr><tr><td>-2</td><td>0.9557</td><td>+12.02‰</td></tr><tr><td>-1</td><td>0.9492</td><td>+5.49‰</td></tr><tr><td>+0</td><td>0.9437</td><td>+0.00‰</td></tr><tr><td>+1</td><td>0.9393</td><td>-4.44‰</td></tr><tr><td>+2</td><td>0.9359</td><td>-7.83‰</td></tr><tr><td>+3</td><td>0.9335</td><td>-10.17‰</td></tr><tr><td>+4</td><td>0.9322</td><td>-11.47‰</td></tr></table>
+<div class="note">k 单调改善但幅度有限（k=4 仅 −1.1%），且样本内调参有过拟合风险；是否进生产需前瞻验证。</div></div>
+<h2>漂移修正 → 方案层回测（44 期）</h2><div class='card'><table><tr><th>修正系数</th><th>96元档 命中/ROI</th><th>144元档 命中/ROI</th></tr><tr><td>基准</td><td>5/28　ROI 66%</td><td>7/28　ROI 93%</td></tr><tr><td>k=+1</td><td>6/28　ROI 136%</td><td>7/28　ROI 93%</td></tr><tr><td>k=+2</td><td>5/28　ROI 119%</td><td>7/28　ROI 228%</td></tr><tr><td>k=-1</td><td>4/27　ROI 34%</td><td>8/28　ROI 102%</td></tr><tr><td>k=-2</td><td>4/27　ROI 34%</td><td>9/28　ROI 109%</td></tr></table><div class='note'>k&gt;0 = 逆势（主队概率涨则压它），k&lt;0 = 顺势。方案层样本仅 ~28 期，各档方向不一致属噪声范围，<b>不能据此判定 k 取值</b>；匹配级证据见上表对数损失。</div></div>
+<h2>已结算方案战绩（最近 14 条）</h2><div class='card'><table><tr><th>期号</th><th>版本</th><th>命中</th><th>全中</th><th>投入</th><th>奖金</th><th>净</th></tr><tr><td>26180</td><td>快速版</td><td>4/9</td><td>×</td><td>—</td><td>—</td><td>—</td></tr><tr><td>26181</td><td>快速版</td><td>9/9</td><td>✅</td><td>—</td><td>—</td><td>—</td></tr><tr><td>26182</td><td>快速版</td><td>6/9</td><td>×</td><td>—</td><td>—</td><td>—</td></tr><tr><td>26183</td><td>快速版</td><td>8/9</td><td>×</td><td>—</td><td>—</td><td>—</td></tr><tr><td>26184</td><td>快速版</td><td>7/9</td><td>×</td><td>—</td><td>—</td><td>—</td></tr></table><div class='note'>快速版（欧赔/日报口径）与多 Agent 版分开记；奖金为该期官方任九单注奖金，全中即 1 注。竞彩/彩票长期期望为负，以上不构成投注建议。</div></div>
+<div class="card"><div class="note">数据可复现：<code>ren9_odds_hist.py</code>（抓取）→ <code>data/ren9_odds_hist.csv</code>（616 场扁平表）→
+<code>ren9_drift_backtest.py</code>（方案层回测）。仅供研究方法验证，不构成投注建议。</div></div>
+</div></body></html>
