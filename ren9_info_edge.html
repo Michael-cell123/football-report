@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新信息增量评估 · 1163 场</title>
+<style>
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;margin:0;background:#f5f6f8;color:#222;font-size:13px}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+h1{font-size:19px;margin:6px 0}h2{font-size:15px;margin:20px 0 8px}
+.card{background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+td,th{padding:6px 5px;border-bottom:1px solid #eee;text-align:center}
+.pos{color:#b91c1c;font-weight:600}.neg{color:#0f766e}
+.win{background:#fff7ed;font-weight:700;color:#b45309}
+.note{color:#666;font-size:12px;line-height:1.8}
+</style></head><body><div class="wrap">
+<h1>新信息增量评估 · 模型相对市场的偏离</h1>
+<div class="card">样本 1163 场（2026-09-02 ~ 2026-12-13）｜阈值 |偏离| ≥ 3pp｜
+市场=竞彩去水，模型=8 路集成｜生成 2026-12-14 15:48:14
+<div class="note">「增量」= 模型选中方向的实际命中率 − 市场隐含概率；正=模型赢市场，负=被市场打。
+95%CI 为增量区间（Wilson 近似），下界 &gt;0 才算「跑赢 3pp 以上」站得住。</div></div>
+<h2>① 总览（按偏离幅度）</h2><div class="card"><table><tr><th>偏离幅度档</th><th>场次</th><th>实际命中</th><th>市场隐含</th><th>增量</th><th>95%CI(增量)</th><th>判定</th></tr><tr><td>3~5pp</td><td>364</td><td>26.1%</td><td>26.0%</td><td class='pos'>+0.1pp</td><td>-4~+5pp</td><td class=''></td></tr><tr><td>5~10pp</td><td>123</td><td>26.8%</td><td>26.9%</td><td class='neg'>-0.0pp</td><td>-7~+8pp</td><td class=''></td></tr></table></div>
+<h2>② 按联赛（n≥30）</h2><div class="card"><table><tr><th>联赛</th><th>场次</th><th>实际命中</th><th>市场隐含</th><th>增量</th><th>95%CI(增量)</th><th>判定</th></tr><tr><td>意甲</td><td>50</td><td>32.0%</td><td>24.7%</td><td class='pos'>+7.3pp</td><td>-4~+21pp</td><td class=''></td></tr><tr><td>西甲</td><td>46</td><td>10.9%</td><td>26.4%</td><td class='neg'>-15.6pp</td><td>-22~-3pp</td><td class=''></td></tr><tr><td>英超</td><td>46</td><td>28.3%</td><td>29.8%</td><td class='neg'>-1.5pp</td><td>-12~+13pp</td><td class=''></td></tr><tr><td>欧国联</td><td>39</td><td>25.6%</td><td>22.5%</td><td class='pos'>+3.1pp</td><td>-8~+19pp</td><td class=''></td></tr><tr><td>德甲</td><td>37</td><td>24.3%</td><td>26.8%</td><td class='neg'>-2.5pp</td><td>-13~+13pp</td><td class=''></td></tr><tr><td>欧冠</td><td>31</td><td>25.8%</td><td>26.2%</td><td class='neg'>-0.4pp</td><td>-13~+17pp</td><td class=''></td></tr></table></div>
+<h2>③ 按盘口档（市场首选概率）</h2><div class="card"><table><tr><th>市场首选档</th><th>场次</th><th>实际命中</th><th>市场隐含</th><th>增量</th><th>95%CI(增量)</th><th>判定</th></tr><tr><td>0.55~0.70</td><td>164</td><td>20.7%</td><td>21.1%</td><td class='neg'>-0.4pp</td><td>-6~+6pp</td><td class=''></td></tr><tr><td>0.45~0.55</td><td>145</td><td>28.3%</td><td>29.0%</td><td class='neg'>-0.7pp</td><td>-7~+7pp</td><td class=''></td></tr><tr><td>&lt;0.45</td><td>142</td><td>32.4%</td><td>32.8%</td><td class='neg'>-0.4pp</td><td>-8~+8pp</td><td class=''></td></tr><tr><td>首选≥0.70</td><td>42</td><td>19.0%</td><td>13.7%</td><td class='pos'>+5.3pp</td><td>-4~+20pp</td><td class=''></td></tr></table></div>
+<h2>④ 按信息标签</h2><div class="card"><table><tr><th>标签</th><th>场次</th><th>实际命中</th><th>市场隐含</th><th>增量</th><th>95%CI(增量)</th><th>判定</th></tr><tr><td>轮换风险、战意强</td><td>90</td><td>24.4%</td><td>26.0%</td><td class='neg'>-1.6pp</td><td>-9~+8pp</td><td class=''></td></tr><tr><td>无标签</td><td>70</td><td>31.4%</td><td>27.4%</td><td class='pos'>+4.1pp</td><td>-6~+16pp</td><td class=''></td></tr><tr><td>轮换风险</td><td>69</td><td>29.0%</td><td>26.4%</td><td class='pos'>+2.6pp</td><td>-7~+14pp</td><td class=''></td></tr><tr><td>战意强</td><td>68</td><td>30.9%</td><td>27.4%</td><td class='pos'>+3.5pp</td><td>-6~+15pp</td><td class=''></td></tr><tr><td>轮换风险、战意强、疲劳</td><td>60</td><td>13.3%</td><td>24.9%</td><td class='neg'>-11.6pp</td><td>-18~-1pp</td><td class=''></td></tr><tr><td>轮换风险、疲劳</td><td>40</td><td>20.0%</td><td>24.5%</td><td class='neg'>-4.5pp</td><td>-14~+10pp</td><td class=''></td></tr></table>
+<div class="note">伤停多 = 任一方 ≥3 人；轮换风险 / 战意强 / 疲劳 = facts 文本命中对应关键词。</div></div>
+<h2>⑤ 结论</h2><div class="card"><div class="note">没有任何格子在 95% 置信下跑赢市场 3pp —— 说明在这 3.5 个月的 facts/模型样本里，8 路集成相对竞彩去水没有可用的稳定增量。这与 3 年回测里「模型层不如市场基准」的结论一致；要做出增量，需要的是**市场没有的信息且能正确落成概率**（例如首发名单确认后的临场调整），而不是把已有信息再加工一遍。</div></div>
+<div class="card"><div class="note">复现：ren9_info_edge.py（读本地 facts/predictions/matches/results，不抓网）。
+仅供研究方法验证，不构成投注建议。</div></div>
+</div></body></html>
