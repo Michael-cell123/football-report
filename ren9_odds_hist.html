@@ -14,7 +14,7 @@ td,th{padding:6px 5px;border-bottom:1px solid #eee;text-align:center}
 .kpi b{display:block;font-size:16px;color:#1a56db}
 </style></head><body><div class="wrap">
 <h1>任九历史数据集 · 赔率轨迹 + 结果 + 奖金</h1>
-<div class="card">生成 2026-12-14 14:28　数据源：500 单场欧赔/亚盘页（初盘+即时）+ 体彩官方开奖公告
+<div class="card">生成 2026-12-14 14:29　数据源：500 单场欧赔/亚盘页（初盘+即时）+ 体彩官方开奖公告
 <div class="kpi"><div><b>44</b>期</div><div><b>616</b>场</div>
 <div><b>100%</b>欧赔覆盖</div><div><b>100%</b>亚盘覆盖</div>
 <div><b>2.9pp</b>即时均值vs官方pjgl均差</div></div>
@@ -31,7 +31,7 @@ td,th{padding:6px 5px;border-bottom:1px solid #eee;text-align:center}
 <div class="note">k 单调改善但幅度有限（k=4 仅 −1.1%），且样本内调参有过拟合风险；是否进生产需前瞻验证。</div>
 <div class="note">⚠ <b>已测的坑（26185 实例）</b>：把漂移当修正项塞进 14选9 DP，方案在<b>原始概率</b>口径下反而变差——
 k=0 的 72 注方案原始全中率 7.18%，k=2/k=4 选出的方案只有 6.61%。说明「概率校准改善」≠「选场方案改善」，
-DP 对概率微调极其敏感。**结论：漂移目前只做市场信号与风险标注，不 el 进优化器（--drift-k 默认 0），
+DP 对概率微调极其敏感。**结论：漂移目前只做市场信号与风险标注，不塞进优化器（--drift-k 默认 0），
 等前瞻方案层证据再说。**</div></div>
 <h2>漂移修正 → 方案层回测（44 期）</h2><div class='card'><table><tr><th>修正系数</th><th>96元档 命中/ROI</th><th>144元档 命中/ROI</th></tr><tr><td>基准</td><td>5/28　ROI 66%</td><td>7/28　ROI 93%</td></tr><tr><td>k=+1</td><td>6/28　ROI 136%</td><td>7/28　ROI 93%</td></tr><tr><td>k=+2</td><td>5/28　ROI 119%</td><td>7/28　ROI 228%</td></tr><tr><td>k=-1</td><td>4/27　ROI 34%</td><td>8/28　ROI 102%</td></tr><tr><td>k=-2</td><td>4/27　ROI 34%</td><td>9/28　ROI 109%</td></tr></table><div class='note'>k&gt;0 = 逆势（主队概率涨则压它），k&lt;0 = 顺势。方案层样本仅 ~28 期，各档方向不一致属噪声范围，<b>不能据此判定 k 取值</b>；匹配级证据见上表对数损失。</div></div>
 <h2>已结算方案战绩（最近 14 条）</h2><div class='card'><table><tr><th>期号</th><th>版本</th><th>命中</th><th>全中</th><th>投入</th><th>奖金</th><th>净</th></tr><tr><td>26180</td><td>快速版</td><td>4/9</td><td>×</td><td>—</td><td>—</td><td>—</td></tr><tr><td>26181</td><td>快速版</td><td>9/9</td><td>✅</td><td>—</td><td>—</td><td>—</td></tr><tr><td>26182</td><td>快速版</td><td>6/9</td><td>×</td><td>—</td><td>—</td><td>—</td></tr><tr><td>26183</td><td>快速版</td><td>8/9</td><td>×</td><td>—</td><td>—</td><td>—</td></tr><tr><td>26184</td><td>快速版</td><td>7/9</td><td>×</td><td>—</td><td>—</td><td>—</td></tr></table><div class='note'>快速版（欧赔/日报口径）与多 Agent 版分开记；奖金为该期官方任九单注奖金，全中即 1 注。竞彩/彩票长期期望为负，以上不构成投注建议。</div></div>
