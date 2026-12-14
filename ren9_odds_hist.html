@@ -14,20 +14,20 @@ td,th{padding:6px 5px;border-bottom:1px solid #eee;text-align:center}
 .kpi b{display:block;font-size:16px;color:#1a56db}
 </style></head><body><div class="wrap">
 <h1>任九历史数据集 · 赔率轨迹 + 结果 + 奖金</h1>
-<div class="card">生成 2026-12-14 14:29　数据源：500 单场欧赔/亚盘页（初盘+即时）+ 体彩官方开奖公告
-<div class="kpi"><div><b>44</b>期</div><div><b>616</b>场</div>
-<div><b>100%</b>欧赔覆盖</div><div><b>100%</b>亚盘覆盖</div>
-<div><b>2.9pp</b>即时均值vs官方pjgl均差</div></div>
+<div class="card">生成 2026-12-14 15:15　数据源：500 单场欧赔/亚盘页（初盘+即时）+ 体彩官方开奖公告
+<div class="kpi"><div><b>598</b>期</div><div><b>8372</b>场</div>
+<div><b>14%</b>欧赔覆盖</div><div><b>7%</b>亚盘覆盖</div>
+<div><b>3.2pp</b>即时均值vs官方pjgl均差</div></div>
 <div class="note">每场约 15 家欧赔公司的初盘/即时与 8 家亚盘初盘/即时；初盘时间戳可查开盘距离开赛的小时数。</div></div>
 <h2>① 主队概率漂移（终−初）与赛果</h2>
-<div class="card"><table><tr><th>赛果</th><th>场次</th><th>平均漂移(主队)</th></tr><tr><td>主胜</td><td>262</td><td>-0.61pp</td></tr><tr><td>平</td><td>126</td><td>-0.24pp</td></tr><tr><td>客胜</td><td>195</td><td>+0.96pp</td></tr></table>
+<div class="card"><table><tr><th>赛果</th><th>场次</th><th>平均漂移(主队)</th></tr><tr><td>主胜</td><td>481</td><td>-0.99pp</td></tr><tr><td>平</td><td>224</td><td>+0.19pp</td></tr><tr><td>客胜</td><td>358</td><td>+1.23pp</td></tr></table>
 <div class="note">主队概率漂移 = 即时去水概率 − 初盘去水概率（%）。</div></div>
-<h2>② 按漂移分组的实际命中（n=583，z=-4.1）</h2>
-<div class="card"><table><tr><th>分组</th><th>场次</th><th>主胜率</th><th>95% CI</th><th>平</th><th>客胜</th></tr><tr><td>主队概率涨 ≥2pp</td><td>157</td><td>36.9%</td><td>30%~45%</td><td>19%</td><td>44%</td></tr><tr><td>基本不动（±2pp 内）</td><td>260</td><td>40.4%</td><td>35%~46%</td><td>24%</td><td>35%</td></tr><tr><td>主队概率跌 ≥2pp</td><td>166</td><td>59.6%</td><td>52%~67%</td><td>20%</td><td>20%</td></tr></table>
-<div class="note">两样本 z 检验（主胜场 vs 客胜场的漂移均值差）：z=-4.1，|z|&gt;1.96 视为显著。
+<h2>② 按漂移分组的实际命中（n=1063，z=-7.33）</h2>
+<div class="card"><table><tr><th>分组</th><th>场次</th><th>主胜率</th><th>95% CI</th><th>平</th><th>客胜</th></tr><tr><td>主队概率涨 ≥2pp</td><td>326</td><td>34.7%</td><td>30%~40%</td><td>21%</td><td>45%</td></tr><tr><td>基本不动（±2pp 内）</td><td>428</td><td>41.6%</td><td>37%~46%</td><td>24%</td><td>35%</td></tr><tr><td>主队概率跌 ≥2pp</td><td>309</td><td>61.5%</td><td>56%~67%</td><td>18%</td><td>20%</td></tr></table>
+<div class="note">两样本 z 检验（主胜场 vs 客胜场的漂移均值差）：z=-7.33，|z|&gt;1.96 视为显著。
 方向是<b>逆势</b>：临场被资金推向主队的场次，主胜率反而低。</div></div>
 <h2>③ 逆势修正对概率质量的影响（对数损失，越小越好）</h2>
-<div class="card"><table><tr><th>k（&gt;0 逆势）</th><th>log loss</th><th>相对基准</th></tr><tr><td>-2</td><td>0.9557</td><td>+12.02‰</td></tr><tr><td>-1</td><td>0.9492</td><td>+5.49‰</td></tr><tr><td>+0</td><td>0.9437</td><td>+0.00‰</td></tr><tr><td>+1</td><td>0.9393</td><td>-4.44‰</td></tr><tr><td>+2</td><td>0.9359</td><td>-7.83‰</td></tr><tr><td>+3</td><td>0.9335</td><td>-10.17‰</td></tr><tr><td>+4</td><td>0.9322</td><td>-11.47‰</td></tr></table>
+<div class="card"><table><tr><th>k（&gt;0 逆势）</th><th>log loss</th><th>相对基准</th></tr><tr><td>-2</td><td>0.9520</td><td>+15.33‰</td></tr><tr><td>-1</td><td>0.9437</td><td>+7.04‰</td></tr><tr><td>+0</td><td>0.9367</td><td>+0.00‰</td></tr><tr><td>+1</td><td>0.9309</td><td>-5.80‰</td></tr><tr><td>+2</td><td>0.9263</td><td>-10.36‰</td></tr><tr><td>+3</td><td>0.9230</td><td>-13.71‰</td></tr><tr><td>+4</td><td>0.9208</td><td>-15.85‰</td></tr></table>
 <div class="note">k 单调改善但幅度有限（k=4 仅 −1.1%），且样本内调参有过拟合风险；是否进生产需前瞻验证。</div>
 <div class="note">⚠ <b>已测的坑（26185 实例）</b>：把漂移当修正项塞进 14选9 DP，方案在<b>原始概率</b>口径下反而变差——
 k=0 的 72 注方案原始全中率 7.18%，k=2/k=4 选出的方案只有 6.61%。说明「概率校准改善」≠「选场方案改善」，
