@@ -83,6 +83,41 @@ table.small{font-size:12px}
 <tbody><tr><td>2</td><td>桑德兰vs水晶宫</td><td>英超</td><td><b>全包</b></td><td>3</td><td>100.0%</td></tr><tr><td>3</td><td>阿森纳vs曼联</td><td>英超</td><td><b>胜</b></td><td>1</td><td>65.3%</td></tr><tr><td>4</td><td>弗赖堡vs斯图加</td><td>德甲</td><td><b>胜/负</b></td><td>2</td><td>74.1%</td></tr><tr><td>5</td><td>柏林联vs霍芬海</td><td>德甲</td><td><b>平/负</b></td><td>2</td><td>76.1%</td></tr><tr><td>6</td><td>沙尔克vs门兴</td><td>德甲</td><td><b>胜/负</b></td><td>2</td><td>72.9%</td></tr><tr><td>7</td><td>都灵vs卡利亚</td><td>意甲</td><td><b>胜</b></td><td>1</td><td>45.5%</td></tr><tr><td>10</td><td>亚特兰vs那不勒</td><td>意甲</td><td><b>胜/负</b></td><td>2</td><td>73.5%</td></tr><tr><td>12</td><td>阿拉维vs埃尔切</td><td>西甲</td><td><b>胜/平</b></td><td>2</td><td>76.7%</td></tr><tr><td>14</td><td>前进鹰vs阿贾克</td><td>荷甲</td><td><b>负</b></td><td>1</td><td>54.5%</td></tr></tbody></table>
 <p class="dim">三选全包 1 场；舍弃：1场诺丁汉vs埃弗顿、8场威尼斯vs蒙扎、9场热那亚vs乌迪内、11场塞尔塔vs马竞技、13场赫塔费vs莱万特</p></div></div>
 
+<h2>四、命中率统计（历史样本）</h2>
+<p class="dim">样本期 26180、26181、26182、26183、26184、26185、26186、26187，共 108 场（26180：1 场赛果未匹配，按已匹配 13 场计；26181：3 场赛果未匹配，按已匹配 11 场计）。
+赛果来源：体彩官方开奖接口 + 500 历史期页；命中判定：首选（argmax）是否等于实际胜平负。</p>
+<h3>4.1 单模型首选命中率（首选 = argmax(胜/平/负)，样本 108 场）</h3>
+<table class="grid small"><thead><tr><th>#</th><th>模型</th><th>n</th><th>命中率</th><th>CI95</th><th>其中真实槽位</th></tr></thead>
+<tbody><tr><td>1</td><td>Grok <span class='sim'>（全模拟）</span></td><td>108</td><td><b>49.1%</b></td><td class='dim'>[39.8, 58.4]</td><td><span class='dim'>—</span></td></tr><tr><td>2</td><td>GPT-5.6 <span class='sim'>（全模拟）</span></td><td>108</td><td><b>48.1%</b></td><td class='dim'>[39.0, 57.5]</td><td><span class='dim'>—</span></td></tr><tr><td>3</td><td>Qwen</td><td>108</td><td><b>47.2%</b></td><td class='dim'>[38.1, 56.6]</td><td>47.2%（n=108）</td></tr><tr><td>4</td><td>Gemini <span class='sim'>（全模拟）</span></td><td>108</td><td><b>46.3%</b></td><td class='dim'>[37.2, 55.7]</td><td><span class='dim'>—</span></td></tr><tr><td>5</td><td>Doubao-Seed</td><td>108</td><td><b>46.3%</b></td><td class='dim'>[37.2, 55.7]</td><td>46.3%（n=108）</td></tr><tr><td>6</td><td>DeepSeek</td><td>108</td><td><b>46.3%</b></td><td class='dim'>[37.2, 55.7]</td><td>46.3%（n=108）</td></tr><tr><td>7</td><td>Fable5</td><td>108</td><td><b>45.4%</b></td><td class='dim'>[36.3, 54.8]</td><td>45.4%（n=108）</td></tr><tr><td>8</td><td>Kimi-K3</td><td>108</td><td><b>45.4%</b></td><td class='dim'>[36.3, 54.8]</td><td>45.4%（n=108）</td></tr><tr><td>—</td><td><b>8路集成首选</b></td><td>108</td><td><b>47.2%</b></td><td class='dim'>[38.1, 56.6]</td><td>—</td></tr><tr><td>—</td><td><b>市场欧赔首选</b></td><td>108</td><td><b>48.1%</b></td><td class='dim'>[39.0, 57.5]</td><td>—</td></tr></tbody></table>
+<p class="dim">各模型命中率置信区间全部重叠且覆盖市场基线（48.1%）——单模型之间、模型与市场之间均无显著差异。
+Grok / GPT-5.6 / Gemini 在本样本期为全模拟兜底，其数字仅反映模拟分布，不代表模型真实水平。</p><h3>4.2 自报置信度 → 实际命中率（全模型汇总）</h3>
+<table class="grid small"><thead><tr><th>置信度</th><th>n</th><th>命中</th><th>命中率</th><th>首选平均概率</th></tr></thead>
+<tbody><tr><td>高</td><td>10</td><td>9</td><td><b>90.0%</b></td><td>77.0%</td></tr><tr><td>中</td><td>250</td><td>110</td><td><b>44.0%</b></td><td>48.8%</td></tr><tr><td>低</td><td>589</td><td>279</td><td><b>47.4%</b></td><td>51.3%</td></tr><tr><td>中高</td><td>8</td><td>4</td><td><b>50.0%</b></td><td>61.5%</td></tr><tr><td>中低</td><td>7</td><td>2</td><td><b>28.6%</b></td><td>42.1%</td></tr></tbody></table>
+<p class="dim">「高」置信 9/10=90% 但 n=10 不足为凭；主力样本在「低」档（589 场 47.4%）——
+模型对该玩法普遍低置信，置信度标签与命中率基本同向但区分度弱。</p><h3>4.3 模型一致性 → 多数派命中率</h3>
+<table class="grid small"><thead><tr><th>多数派票数</th><th>n</th><th>命中</th><th>命中率</th></tr></thead>
+<tbody><tr><td>8票</td><td>81</td><td>42</td><td><b>51.8%</b></td></tr><tr><td>7票</td><td>21</td><td>7</td><td><b>33.3%</b></td></tr><tr><td>6票</td><td>3</td><td>0</td><td><b>0.0%</b></td></tr><tr><td>≤5票</td><td>3</td><td>0</td><td><b>0.0%</b></td></tr></tbody></table>
+<p class="dim">8 票全一致时多数派命中 51.9%（n=81）；7 票降到 33.3%（n=21）。一致性是本场最可用的筛选维度，
+但注意样本小、且「8 票一致」本身就是市场强热门场的同义反复。</p><h3>4.4 方案命中率（ren9x 标准版 / 稳健版，72 注=144 元档，近 8 期实测）</h3>
+<table class="grid small"><thead><tr><th>期号</th><th>标准版命中</th><th>错场</th><th>稳健版命中</th><th>错场</th><th>当期单注奖金(元)</th></tr></thead>
+<tbody><tr><td>26180</td><td>4/9</td><td>14、13、11、7、4</td><td>5/9</td><td>14、13、11、4</td><td>1,949,029</td></tr><tr><td>26181</td><td>8/9</td><td>9</td><td>8/9</td><td>9</td><td>712</td></tr><tr><td>26182</td><td>5/9</td><td>12、8、6、4</td><td>6/9</td><td>12、8、4</td><td>193,436</td></tr><tr><td>26183</td><td>8/9</td><td>14</td><td>8/9</td><td>14</td><td>3,007</td></tr><tr><td>26184</td><td>6/9</td><td>9、8、6</td><td>6/9</td><td>9、8、6</td><td>36,911</td></tr><tr><td>26185</td><td>8/9</td><td>2</td><td>8/9</td><td>2</td><td>1,315</td></tr><tr><td>26186</td><td>8/9</td><td>12</td><td>7/9</td><td>12、4</td><td>1,811</td></tr><tr><td>26187</td><td>8/9</td><td>1</td><td>8/9</td><td>6</td><td>1,545</td></tr></tbody></table>
+<p class="dim">近 8 期：标准版平均中 6.88/9、稳健版 7.0/9，全中 0/8，
+合计投入 1152 元、回收 0 元。最近 5 期连续 8/9——每期恰好错 1 场，而这 5 期全是火锅期
+（单注 712~3,007 元），与回测「命中集中火锅期、大奖期零命中」的结构一致。</p>
+<table class="grid small"><thead><tr><th>回测基准（1449期（26184~18001，2018-01~2026-12））</th><th>样本</th><th>全中率</th><th>CI95</th><th>ROI</th></tr></thead>
+<tbody>
+<tr><td>96 元档（48 注）</td><td>1203</td><td>16.5%</td>
+<td class='dim'>[14.5, 18.7]</td>
+<td>62.7%</td></tr>
+<tr><td>144 元档（72 注）</td><td>1205</td><td>19.6%</td>
+<td class='dim'>[17.4, 21.9]</td>
+<td>61.5%</td></tr>
+</tbody></table>
+<p class="warn">小结：① 8 个单模型命中率 45.4%~49.1%，CI 全重叠、无一显著优于市场（48.1%），集成（47.2%）也未跑赢市场——
+与「集成相对市场 0 alpha」的既有结论一致。② 方案近 8 期 0 全中、平均中 6.9/9，长周期 144 元档全中率 19.6%、ROI 61.5%，
+奖池玩法收益结构性地受制于 ~65% 返奖率。③ 唯一有区分度的信号是「8 票一致」（51.9% vs 7 票 33.3%），
+但它是市场热门的同义反复，不构成超额。</p>
+
 <div class="disc">
 <b>边界与免责（老板定稿逐字保留）：</b><br>
 1. 不输出「稳赢、必中、高收益保证、稳命中率」承诺；彩票长期数学期望为负，所有结果仅为历史数据推演参考，<b>不构成购彩建议</b>。<br>
